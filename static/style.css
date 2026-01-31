@@ -1,0 +1,4 @@
+body { font-family: Arial; }
+.badge-alta { background:red; }
+.badge-media { background:orange; color:black; }
+.badge-baja { background:green; }

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm border-0 rounded-4">
+
+            <div class="card-body">
+
+                <h4 class="fw-bold mb-3">
+                    <i class="bi bi-person-circle me-2"></i>
+                    Mi perfil
+                </h4>
+
+                <!-- FOTO -->
+                <div class="text-center mb-4">
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + current_user.image) }}"
+                        width="140"
+                        class="rounded-circle border mb-3"
+                    >
+
+                    <form method="post"
+                          enctype="multipart/form-data"
+                          action="{{ url_for('profile') }}">
+
+                        <input type="file"
+                               name="image"
+                               class="form-control mb-2"
+                               required>
+
+                        <button class="btn btn-primary w-100">
+                            Actualizar foto
+                        </button>
+                    </form>
+                </div>
+
+                <hr>
+
+                <!-- CAMBIAR CONTRASEÑA -->
+                <h6 class="fw-bold mt-3">Cambiar contraseña</h6>
+
+                <form method="post" action="{{ url_for('cambiar_password') }}">
+
+                    <input type="password"
+                           name="password_actual"
+                           class="form-control mb-2"
+                           placeholder="Contraseña actual"
+                           required>
+
+                    <input type="password"
+                           name="nueva_password"
+                           class="form-control mb-2"
+                           placeholder="Nueva contraseña"
+                           required>
+
+                    <input type="password"
+                           name="confirmar_password"
+                           class="form-control mb-3"
+                           placeholder="Confirmar contraseña"
+                           required>
+
+                    <button class="btn btn-success w-100">
+                        Guardar contraseña
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

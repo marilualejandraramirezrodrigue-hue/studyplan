@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0">
+            <i class="bi bi-list-check me-2 text-primary"></i>
+            Tareas
+        </h3>
+        <p class="text-muted small">
+            Organiza tus actividades académicas
+        </p>
+    </div>
+</div>
+
+<!-- FORMULARIO -->
+<div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-body">
+
+        <form method="post" class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Título de la tarea</label>
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control form-control-lg"
+                    placeholder="Ej. Entregar práctica 3"
+                    required>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Fecha límite</label>
+                <input
+                    type="date"
+                    name="due_date"
+                    class="form-control form-control-lg"
+                    required>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Prioridad</label>
+                <select
+                    name="priority"
+                    class="form-select form-select-lg">
+                    <option value="Baja">Baja</option>
+                    <option value="Media">Media</option>
+                    <option value="Alta">Alta</option>
+                </select>
+            </div>
+
+            <div class="col-md-9">
+                <label class="form-label">Materia</label>
+                <select
+                    name="subject"
+                    class="form-select form-select-lg"
+                    required>
+                    {% for s in subjects %}
+                        <option value="{{ s.id }}">
+                            {{ s.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 d-grid">
+                <label class="form-label invisible">.</label>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Agregar
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- LISTA DE TAREAS -->
+<div class="row">
+
+    {% for t in tasks %}
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow-sm border-0 rounded-4 h-100">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h6 class="fw-semibold mb-1
+                        {% if t.completed %}
+                            text-decoration-line-through text-muted
+                        {% endif %}
+                    ">
+                        {{ t.title }}
+                    </h6>
+
+                    <div class="small text-muted">
+                        📅 {{ t.due_date }} |
+                        📘 {{ t.subject.name }} |
+                        ⭐ {{ t.priority }}
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    {% if not t.completed %}
+                    <a href="{{ url_for('complete_task', id=t.id) }}"
+                       class="btn btn-sm btn-outline-success"
+                       title="Completar">
+                        <i class="bi bi-check-lg"></i>
+                    </a>
+                    {% endif %}
+
+                    <a href="{{ url_for('delete_task', id=t.id) }}"
+                       class="btn btn-sm btn-outline-danger"
+                       title="Eliminar">
+                        <i class="bi bi-trash"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+    {% if tasks|length == 0 %}
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-4 text-center p-5">
+            <h6 class="text-muted">
+                📝 No tienes tareas registradas
+            </h6>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
